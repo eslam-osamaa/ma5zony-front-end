@@ -44,12 +44,10 @@ function App() {
               <Route path="/" element={<Layout />}>
                 <Route index element={<HomePage />} />
                 {StoreRoutes()}
-                {user.roleName == "admin" && (
-                  <>
-                    {OwnerRoutes()}
-                    {EmployeeRoutes()}
-                  </>
-                )}
+                {/* Admin pages are always registered so deep links and refreshes work;
+                    the sidebar hides them for non-admins and the API enforces the role. */}
+                {OwnerRoutes()}
+                {EmployeeRoutes()}
                 {ProductRoutes()}
                 {SupplierRoutes()}
                 {CustomerRoutes()}
