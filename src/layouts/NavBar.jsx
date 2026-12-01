@@ -4,7 +4,7 @@ import blankProfile from "../assets/imgs/blank-profile.png";
 import { Link, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import logOut from "../services/logOut";
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { ToastContext } from "../App";
 function NavBar({ onMenuClick }) {
   const user = useSelector((state) => state.user);
@@ -31,6 +31,13 @@ function NavBar({ onMenuClick }) {
       });
     },
   });
+  const [ddOpen, setDdOpen] = useState(false);
+  useEffect(() => {
+    if (!ddOpen) return;
+    const close = () => setDdOpen(false);
+    document.addEventListener("click", close);
+    return () => document.removeEventListener("click", close);
+  }, [ddOpen]);
   return (
     <>
         <div className="nav-container">
@@ -49,8 +56,11 @@ function NavBar({ onMenuClick }) {
               <div
                 className="d-flex profile-box gap-2 align-items-center dropdown-toggle"
                 role="button"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
+                aria-expanded={ddOpen}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setDdOpen((v) => !v);
+                }}
               >
                 <img
                   src={
@@ -65,7 +75,7 @@ function NavBar({ onMenuClick }) {
                   <h6 className="m-0 p-0">{user?.name}</h6>
                 </div>
               </div>
-              <ul className="dropdown-menu">
+              <ul className={"dropdown-menu" + (ddOpen ? " show" : "")} onClick={(e) => e.stopPropagation()}>
                 <li className="d-flex align-items-center gap-2 justify-content-between" style={{padding:"0 0.5rem 0.5rem 0.5rem"}}>
                   <div className="user-info d-flex gap-2 align-items-center">
                     <img

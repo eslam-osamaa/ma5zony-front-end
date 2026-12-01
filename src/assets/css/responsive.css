@@ -150,3 +150,17 @@ body {
     padding-inline: 0.5rem;
   }
 }
+
+/* Profile dropdown overlays instead of pushing the layout. */
+.nav-container .dropdown {
+  position: relative;
+}
+.nav-container .dropdown-menu.show {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: auto;
+  min-width: 220px;
+  z-index: 1050;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}

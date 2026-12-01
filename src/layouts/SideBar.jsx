@@ -15,6 +15,8 @@ function SideBar({ open = false, onNavigate }) {
       <div
         className={`sidebar ${open ? "sidebar-open" : ""}`}
         onClick={(e) => {
+          // Accordion section headers are <a> elements too; expanding them must keep the drawer open.
+          if (e.target.closest(".p-accordion-header-link")) return;
           if (e.target.closest("a") && onNavigate) onNavigate();
         }}
       >
