@@ -1,8 +1,23 @@
-# React + Vite
+# Ma5zony Front-End
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Front-end of Ma5zony (makhzon), an inventory and store management web app. Built as a team project; this is the front-end part.
 
-Currently, two official plugins are available:
+**Live demo:** https://ma5zony-front-end.pages.dev (the data comes from a separate back-end API, so some pages may be empty if the API is offline)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
+- React 18, Vite
+- Redux Toolkit, TanStack React Query, Axios
+- React Router, Bootstrap 5, PrimeReact
+- Chart.js, jsPDF / html2pdf.js for reports
+
+## Run locally
+```bash
+npm install
+npm run dev
+```
+The API URL is set in `.env` (`VITE_API_URL`).
+
+## Build
+```bash
+npm run build
+```
