@@ -9,12 +9,8 @@ export const editEmployee = async (formData) => {
     data.append("UserName", formData.userName);
     data.append("Age", formData.age);
     data.append("Email", formData.email);
-    if (formData.phoneNumber) {
-      data.append("PhoneNumber", formData.phoneNumber);
-    }
-    if (formData.address) {
-      data.append("Address", formData.address);
-    }
+    data.append("PhoneNumber", formData.phoneNumber || "");
+    data.append("Address", formData.address || "");
     if (formData.password) {
       data.append("Password", formData.password);
       data.append("ConfirmPassword", formData.confirmPassword);
@@ -24,7 +20,7 @@ export const editEmployee = async (formData) => {
     }
 
     const res = await axios.put(
-      `${import.meta.env.VITE_API_URL}/User/edit`,
+      `${import.meta.env.VITE_API_URL}User/edit`,
       data,
       {
         headers: {
