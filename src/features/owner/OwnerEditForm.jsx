@@ -92,7 +92,7 @@ function OwnerEditForm() {
   ] = useState(false);
 
   const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/;
-  const userNameRegx = /^[a-zA-Z0-9]+$/;
+  const userNameRegx = /^[a-zA-Z0-9._@-]+$/;
   const isValidData = () => {
     let isValid = true;
     if (!formData.name.trim()) {

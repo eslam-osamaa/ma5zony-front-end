@@ -12,7 +12,7 @@ function HomePage() {
     <AppCard>
       <AppBreadCrumb items={items} />
       <ProductsTable />
-      <div className="d-flex gap-3">
+      <div className="d-flex gap-3 charts-row">
       <ImportOperationsChart />
       <ExportOperationsChart />
 </div>

@@ -17,6 +17,10 @@ function ExportOperationsChart() {
   const { data, error, isError } = useQuery({
     queryKey: ["exportOperationsChart",year],
     queryFn: () => getExportOperationsInYear(year),
+    retry: 6,
+    retryDelay: (attempt) => Math.min(3000 * 2 ** attempt, 30000),
+    refetchOnMount: "always",
+    staleTime: 0,
   });
   useEffect(() => {
     if (isError) {
@@ -87,7 +91,7 @@ function ExportOperationsChart() {
           <span className="text-secondary ms-1" style={{fontSize:"12px"}}>اجمالى عمليات البيع لسنة:</span>
           <Dropdown value={year} options={years} onChange={(e) => setYear(e.value)} placeholder="اختر السنة" panelClassName="chart-dropdown-panel" className="dropdown-for-chart" />
         </div>
-        <Chart type="bar" data={chartData} options={chartOptions} />
+        {chartData?.labels?.length ? (<Chart type="bar" data={chartData} options={chartOptions} />) : (<p className="text-secondary" style={{minHeight:120}}>جارى تحميل الرسم البيانى...</p>)}
       </div>
     </>
    );

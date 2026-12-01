@@ -27,3 +27,7 @@ margin:0;
     margin-bottom:2px;
     font-size: 10px;
     }
+@media (max-width: 575.98px) {
+    .charts-row { flex-direction: column; }
+    .chart-card { width: 100%; }
+}
