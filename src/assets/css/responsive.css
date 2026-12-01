@@ -1,0 +1,99 @@
+/* Responsive layout: sidebar becomes a slide-in drawer on tablets and phones. */
+.menu-toggle {
+  display: none;
+  padding: 0 1rem;
+  color: #333333;
+}
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .menu-toggle {
+    display: inline-block;
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 270px;
+    max-width: 85vw;
+    overflow-y: auto;
+    background-color: #ffffff;
+    z-index: 1040;
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+    border-left: 0 !important;
+    box-shadow: -4px 0 16px rgba(0, 0, 0, 0.12);
+  }
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1035;
+  }
+  .main-content {
+    min-width: 0;
+  }
+  .nav-container .navbar-nav {
+    padding-inline: 0.5rem !important;
+  }
+  .nav-container .dropdown-menu.show {
+    left: 0;
+    min-width: 220px;
+  }
+  .app-card {
+    padding: 0.5rem;
+  }
+  .table-container,
+  .p-datatable-wrapper {
+    overflow-x: auto;
+  }
+  .p-datatable-tbody td {
+    max-width: 160px;
+  }
+  .chart-card {
+    width: 100%;
+  }
+  .p-breadcrumb {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* login page: hide the banner, keep the form */
+  .login-buner {
+    display: none !important;
+  }
+  .login-page,
+  .login-form {
+    height: auto;
+    min-height: 100vh;
+  }
+  .login-form {
+    padding: 1.5rem;
+  }
+  .taple-header-info {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .p-paginator {
+    flex-wrap: wrap;
+  }
+  .card-container {
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .login-page > .col-5,
+  .login-page > .col-7 {
+    width: 100%;
+    flex: 0 0 100%;
+  }
+}

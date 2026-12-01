@@ -4,7 +4,7 @@ import logo from "../assets/imgs/baner/logo.svg";
 import { Accordion, AccordionTab } from "primereact/accordion";
 import { useSelector } from "react-redux";
 
-function SideBar() {
+function SideBar({ open = false, onNavigate }) {
   const location = useLocation();
   const user = useSelector((state) => state.user);
   const isActive = (path) => {
@@ -12,7 +12,12 @@ function SideBar() {
   };
   return (
     <>
-      <div className="sidebar">
+      <div
+        className={`sidebar ${open ? "sidebar-open" : ""}`}
+        onClick={(e) => {
+          if (e.target.closest("a") && onNavigate) onNavigate();
+        }}
+      >
         <Link className="navbar-brand" to="/">
           <div className="navbar-brand d-flex align-items-center p-0 m-0 pe-3 gap-2">
             <div className="brand-name text-center  d-flex flex-column">

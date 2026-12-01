@@ -7,6 +7,7 @@ import { PrimeReactProvider } from "primereact/api";
 import HomePage from "./pages/home/HomePage.jsx";
 import Layout from "./layouts/Layout.jsx";
 import "./assets/css/global.css";
+import "./assets/css/responsive.css";
 import { createContext, useRef } from "react";
 import { Toast } from "primereact/toast";
 import StoreRoutes from "./router/StoreRoutes.jsx";

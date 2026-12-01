@@ -6,7 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 import logOut from "../services/logOut";
 import { useContext } from "react";
 import { ToastContext } from "../App";
-function NavBar() {
+function NavBar({ onMenuClick }) {
   const user = useSelector((state) => state.user);
   const toast = useContext(ToastContext);
   const navigate = useNavigate();
@@ -35,7 +35,15 @@ function NavBar() {
     <>
         <div className="nav-container">
       <nav className="navbar navbar-expand-lg" style={{ height: "66px" }}>
-        <div className="d-flex justify-content-end w-100">
+        <div className="d-flex justify-content-between justify-content-lg-end align-items-center w-100">
+          <button
+            type="button"
+            className="menu-toggle btn border-0"
+            aria-label="القائمة"
+            onClick={onMenuClick}
+          >
+            <i className="bi bi-list fs-2"></i>
+          </button>
           <div className="navbar-nav border-end pe-3 border-2 ps-4">
             <div className="dropdown">
               <div
